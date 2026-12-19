@@ -34,7 +34,7 @@ jobs:
 
   build:
     runs-on: ubuntu-latest
-    container: ghcr.io/mb-dot-dev/gha-sdk-images:2.3.0
+    container: ghcr.io/mb-dot-dev/gha-sdk-images:3.0.0
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
