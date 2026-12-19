@@ -20,8 +20,6 @@ bun fmt           # format (use `bun fmt --check` to only verify)
 
 On deploy, the content-hashed CSS is uploaded with `Cache-Control: immutable` and everything else with `no-cache`. CloudFront adds security headers (HSTS, a strict CSP, `X-Content-Type-Options`, `Referrer-Policy` and others) through a response headers policy, so the page must not use inline `<script>` or `style` attributes.
 
-## Bun canary pin
+## Bun version
 
-`bun fmt` and `bun lint` are not in a stable Bun release yet, so CI uses `bun-version: canary` in `oven-sh/setup-bun` and `.bun-version` contains `canary`. `setup-bun` can only resolve release tags and the moving `canary` tag, so a specific canary build cannot be pinned. The trade-off is that a canary update can change behaviour or break CI without any change in this repo.
-
-Go back to a pinned stable version (in both `.bun-version` and the workflow) once a stable Bun release ships `bun fmt` and `bun lint`.
+The project uses Bun 1.5.0, the first stable release with `bun fmt` and `bun lint`. CI runs in the `ghcr.io/mb-dot-dev/gha-sdk-images` container, which pins the Bun version, and `.bun-version` holds the same version for local use. To upgrade Bun, bump the image tag in `.github/workflows/main.yml` and `.bun-version` together.
