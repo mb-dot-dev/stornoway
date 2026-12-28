@@ -11,6 +11,7 @@ bun run build     # prerender the site into dist/
 bun run preview   # serve dist/ locally
 bun test          # run the tests
 bun lint          # lint
+bun check         # type check
 bun fmt           # format (use `bun fmt --check` to only verify)
 ```
 

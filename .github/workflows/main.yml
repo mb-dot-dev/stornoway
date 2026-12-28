@@ -44,6 +44,8 @@ jobs:
         run: bun fmt --check
       - name: Lint
         run: bun lint
+      - name: Type check
+        run: bun check
       - name: Test
         run: bun test
       - name: Build static files
